@@ -1,6 +1,6 @@
 [package]
 name = "otttter-icon"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2021"
 rust-version = "1.75"
 description = "2,190 customisable 3D and 2D SVG icons for otttter apps, including every Lucide icon: colors, strokes, backgrounds and depth, all optional."

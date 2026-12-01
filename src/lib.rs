@@ -1,3 +1,4 @@
+mod catalog;
 mod color;
 mod icon;
 
@@ -64,6 +65,7 @@ pub use emoji::*;
 pub use food::*;
 pub use gaming::*;
 pub use household::*;
+pub use catalog::CATALOG;
 pub use icon::{Icon, Layer};
 pub use layout::*;
 pub use letter::*;

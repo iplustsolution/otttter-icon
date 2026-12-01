@@ -228,6 +228,7 @@ impl Icon {
         }
         inner.push_str(&shapes);
         let mut attrs = vec![
+            ("xmlns", "http://www.w3.org/2000/svg".to_string()),
             ("width", self.size.to_string()),
             ("height", self.size.to_string()),
             ("viewBox", format!("{} {} {} {}", num(left), num(top), num(wide), num(tall))),

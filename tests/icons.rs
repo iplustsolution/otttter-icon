@@ -8,7 +8,7 @@ use otttter_icon::*;
 fn every_icon_renders_an_svg() {
     for (name, make) in ICONS {
         let svg = make().to_string();
-        assert!(svg.starts_with("<svg") && svg.ends_with("</svg>") && svg.contains("viewBox="), "{name}: {svg}");
+        assert!(svg.starts_with("<svg xmlns=\"http://www.w3.org/2000/svg\"") && svg.ends_with("</svg>") && svg.contains("viewBox="), "{name}: {svg}");
         assert!(svg.contains("<path"), "{name} draws nothing");
     }
 }
@@ -46,6 +46,20 @@ fn finds_an_icon_by_its_old_lucide_name() {
         assert!(named(new).is_some(), "{old} points at {new}, which is missing");
         assert!(!ICONS.iter().any(|(name, _)| name == old), "{old} is an icon and an alias");
     }
+}
+
+#[test]
+fn the_catalog_lists_every_icon_once_with_its_folder() {
+    let listed: BTreeSet<&str> = ICONS.iter().map(|(name, _)| *name).collect();
+    let cataloged: BTreeSet<&str> = CATALOG.iter().map(|(name, _, _)| *name).collect();
+    assert_eq!(cataloged.len(), CATALOG.len(), "a name is in the catalog twice");
+    assert_eq!(listed, cataloged);
+    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    for (name, folder, _) in CATALOG {
+        assert!(src.join(folder).join(format!("{name}.rs")).is_file(), "{name} is not in {folder}");
+    }
+    let tags = |wanted: &str| CATALOG.iter().find(|(name, _, _)| *name == wanted).map(|(_, _, tags)| *tags).unwrap_or_default();
+    assert!(tags("heart").contains("love") && tags("house").contains("home"));
 }
 
 #[test]

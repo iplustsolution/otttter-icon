@@ -82,6 +82,9 @@ named("heart_filled").map(|icon| icon.size(32))
 
 `ICONS` lists every name with its icon, for menus and galleries. `ALIASES` lists the old Lucide names.
 
+`CATALOG` lists every icon as text only: `(name, folder, search words)`, such as `("heart", "love", "emotion … like")`.
+It holds no drawings, so a search box that runs in the browser stays small.
+
 ## All icons
 
 Every icon on [lucide.dev/icons](https://lucide.dev/icons/) is here under the same name, with `-` written as `_`:
