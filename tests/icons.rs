@@ -39,6 +39,34 @@ fn finds_an_icon_by_any_spelling_of_its_name() {
 }
 
 #[test]
+fn finds_an_icon_by_its_old_lucide_name() {
+    assert_eq!(named("home"), Some(house()));
+    assert_eq!(named("alert-triangle"), named("triangle_exclamation_point"));
+    for (old, new) in ALIASES {
+        assert!(named(new).is_some(), "{old} points at {new}, which is missing");
+        assert!(!ICONS.iter().any(|(name, _)| name == old), "{old} is an icon and an alias");
+    }
+}
+
+#[test]
+fn rust_words_are_icons_too() {
+    assert_eq!(named("box"), Some(r#box()));
+    assert_eq!(named("move"), Some(r#move()));
+    assert_eq!(named("type"), Some(r#type()));
+}
+
+#[test]
+fn objects_get_depth_and_flat_keeps_the_outline() {
+    for icon in [house(), calendar(), briefcase(), archive(), cloud(), laptop()] {
+        let svg = icon.clone().to_string();
+        assert!(svg.contains("linearGradient") && svg.contains("radialGradient"), "{svg}");
+        let flat = icon.flat().to_string();
+        assert!(!flat.contains("Gradient") && !flat.contains("fill-opacity=\"0.16\""), "{flat}");
+    }
+    assert!(ICONS.len() > 2000);
+}
+
+#[test]
 fn defaults_follow_the_text_color_in_3d() {
     let svg = heart().to_string();
     assert!(svg.contains("width=\"24\"") && svg.contains("height=\"24\""), "{svg}");

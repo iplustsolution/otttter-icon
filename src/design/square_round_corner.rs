@@ -1,0 +1,8 @@
+use crate::{Icon, Layer::*};
+
+pub fn square_round_corner() -> Icon {
+    Icon::new(&[
+        Line("M21 11a8 8 0 0 0-8-8"),
+        Line("M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"),
+    ])
+}

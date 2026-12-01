@@ -2,8 +2,9 @@
 
 <h1>otttter-icon</h1>
 
-<p><b>64 icons with real depth, made for <a href="https://otttter.com/">otttter</a> and usable anywhere.</b><br>
-Glossy 3D or clean 2D. Every color, stroke and background is yours to change, and none of it is required.</p>
+<p><b>2,190 icons with real depth, made for <a href="https://otttter.com/">otttter</a> and usable anywhere.</b><br>
+Every <a href="https://lucide.dev/icons/">Lucide</a> icon plus our own, all in glossy 3D or clean 2D.<br>
+Every color, stroke and background is yours to change, and none of it is required.</p>
 
 <p>
   <img alt="A package for otttter" src="https://img.shields.io/badge/package%20for-otttter-FF8000?style=for-the-badge">
@@ -25,12 +26,15 @@ Outside otttter: `cargo add otttter-icon`.
 Every icon is SVG. In an otttter page, hand it to `markup`:
 
 ```rust
-use otttter_icon::*;
+use otttter_icon::{heart, shield, user};
 
 pub fn page() -> Node {
     div![markup(heart()), markup(user()), markup(shield())]
 }
 ```
+
+Import the icons you use by name. A `use otttter_icon::*` next to otttter's prelude makes the few names both
+share, such as `cookie` and `time`, ambiguous.
 
 Anywhere else, it is a string: `heart().to_string()`.
 
@@ -70,30 +74,39 @@ Icons under 18px drop their highlights and shadows on their own, so they stay cr
 ## By name
 
 When the icon comes from data, look it up by name. Any spelling works: `heart_filled`, `heartFilled`, `heart-filled`.
+Old Lucide names work too, so `named("home")` gives `house()`.
 
 ```rust
 named("heart_filled").map(|icon| icon.size(32))
 ```
 
-`ICONS` lists every name with its icon, for menus and galleries.
+`ICONS` lists every name with its icon, for menus and galleries. `ALIASES` lists the old Lucide names.
 
 ## All icons
 
-| Folder | Icons |
-| :--- | :--- |
-| `action` | `plus` `check` `tick` `check_circle` `close` `cross` `download` `refresh` `rewind` `share` |
-| `brand` | `apple` `google_play` |
-| `communication` | `chat` `mail` `bell` `send` `paper_plane` |
-| `love` | `heart` `heart_filled` `heart_crack` |
-| `media` | `camera` `image` `video` `play` `pause` |
-| `money` | `coin` `coin_filled` `crown` `gift` |
-| `navigation` | `back` `chevron_right` `chevron_down` `arrow_right` `menu` `more` `logout` |
-| `place` | `compass` `globe` `pin` |
-| `profile` | `user` `users` |
-| `security` | `lock` `shield` `block` `key` `eye` `eye_off` `verified` |
-| `status` | `alert` `info` `help` `flag` `star` `sparkle` `smile` |
-| `time` | `clock` `infinity` |
-| `tool` | `settings` `search` `filter` `edit` `trash` `bin` `link` |
+Every icon on [lucide.dev/icons](https://lucide.dev/icons/) is here under the same name, with `-` written as `_`:
+`circle-check` is `circle_check()`. Three names are Rust words, so they take `r#`: `r#box()`, `r#move()`, `r#type()`.
+
+Lucide icons get the same depth as ours: closed shapes gain a soft body, a gloss and a shadow, and `.flat()` gives
+the plain Lucide outline back. Where Lucide and our own set share a name, such as `heart`, the hand-drawn icon is used.
+
+| Folder | Icons | Folder | Icons | Folder | Icons |
+| :--- | ---: | :--- | ---: | :--- | ---: |
+| `accessibility` | 21 | `food` | 79 | `science` | 27 |
+| `action` | 10 | `gaming` | 38 | `security` | 26 |
+| `animal` | 17 | `household` | 40 | `shape` | 45 |
+| `architecture` | 27 | `layout` | 114 | `shopping` | 21 |
+| `arrow` | 177 | `letter` | 101 | `social` | 74 |
+| `brand` | 2 | `love` | 3 | `sport` | 26 |
+| `chart` | 37 | `math` | 31 | `status` | 24 |
+| `communication` | 33 | `media` | 64 | `sustainability` | 1 |
+| `connectivity` | 34 | `medical` | 34 | `time` | 56 |
+| `cursor` | 14 | `money` | 50 | `tool` | 30 |
+| `design` | 85 | `nature` | 20 | `transport` | 55 |
+| `development` | 90 | `navigation` | 48 | `travel` | 16 |
+| `device` | 114 | `photography` | 29 | `typography` | 198 |
+| `document` | 119 | `place` | 3 | `weather` | 37 |
+| `emoji` | 13 | `profile` | 107 | | |
 
 Every icon is at the top level (`otttter_icon::heart`) and in its folder (`otttter_icon::love::heart`).
 
@@ -138,6 +151,9 @@ A push that keeps the same version is tested and not published.
 
 ## License
 
-MIT or Apache-2.0, at your choice.
+Our own code and icons: MIT or Apache-2.0, at your choice.
+
+The icons from [Lucide](https://lucide.dev/) are © Lucide Icons and Contributors under the ISC license, and the
+ones Lucide took from Feather are © Cole Bemis under MIT. Both notices are in `LICENSE-LUCIDE`.
 
 `apple` and `google_play` are trademarks of their owners. Use them only to link to their stores.

@@ -1,10 +1,10 @@
 [package]
 name = "otttter-icon"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 rust-version = "1.75"
-description = "Customisable 3D and 2D SVG icons for otttter apps: colors, strokes, backgrounds and depth, all optional."
-license = "MIT OR Apache-2.0"
+description = "2,190 customisable 3D and 2D SVG icons for otttter apps, including every Lucide icon: colors, strokes, backgrounds and depth, all optional."
+license = "(MIT OR Apache-2.0) AND ISC AND MIT"
 repository = "https://github.com/iplustsolution/otttter-icon"
 readme = "README.md"
 keywords = ["otttter", "icons", "svg", "3d", "ui"]
