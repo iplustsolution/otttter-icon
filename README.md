@@ -11,6 +11,19 @@ Every color, stroke and background is yours to change, and none of it is require
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-FF8000?style=for-the-badge">
 </p>
 
+<p>
+  <a href="https://crates.io/crates/otttter-icon"><img alt="crates.io" src="https://img.shields.io/crates/v/otttter-icon"></a>
+  <a href="https://crates.io/crates/otttter-icon"><img alt="Downloads" src="https://img.shields.io/crates/d/otttter-icon"></a>
+  <a href="https://github.com/iplustsolution/otttter-icon/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/iplustsolution/otttter-icon/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Rust 1.75+" src="https://img.shields.io/badge/rust-1.75%2B-orange">
+  <a href="#license"><img alt="License" src="https://img.shields.io/badge/license-MIT%20or%20Apache--2.0-blue"></a>
+</p>
+
+<p>
+  <a href="https://otttter.com/package/otttter-icon"><b>Documentation and icon search</b></a> ·
+  <a href="https://github.com/sponsors/iplustsolution"><b>Sponsor</b></a>
+</p>
+
 </div>
 
 ## Install
@@ -147,14 +160,25 @@ pub fn drop() -> Icon {
 
 `Icon::framed(width, height, layers)` takes another grid size.
 
+## Contributing
+
+Bug reports, icon requests and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and report security
+problems privately as described in [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## Sponsor
+
+otttter-icon is free and open source. If it saves you time, please
+[sponsor its development](https://github.com/sponsors/iplustsolution).
+
 ## Releasing
 
-Raise `version` in `Cargo.toml` and push to `main`. GitHub Actions tests it and publishes that version to crates.io.
+Raise `version` in `Cargo.toml`, move the `Unreleased` notes in `CHANGELOG.md` under that version, and push to `main`.
+GitHub Actions tests it, publishes that version to crates.io and creates the matching GitHub release.
 A push that keeps the same version is tested and not published.
 
 ## License
 
-Our own code and icons: MIT or Apache-2.0, at your choice.
+Our own code and icons: [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your choice.
 
 The icons from [Lucide](https://lucide.dev/) are © Lucide Icons and Contributors under the ISC license, and the
 ones Lucide took from Feather are © Cole Bemis under MIT. Both notices are in `LICENSE-LUCIDE`.

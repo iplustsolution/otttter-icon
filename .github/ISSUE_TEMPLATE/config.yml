@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation and icon search
+    url: https://otttter.com/package/otttter-icon
+    about: Browse all 2,190 icons and copy their Rust code or SVG.
+  - name: Report a security problem
+    url: https://github.com/iplustsolution/otttter-icon/security/advisories/new
+    about: Report it privately. Please do not open a public issue.

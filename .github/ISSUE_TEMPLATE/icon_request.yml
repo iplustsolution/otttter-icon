@@ -1,0 +1,30 @@
+name: Icon request
+description: Ask for a new icon.
+labels: [icon request]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Icon name
+      placeholder: heart_spark
+    validations:
+      required: true
+  - type: input
+    id: folder
+    attributes:
+      label: Folder
+      description: Which folder it belongs in, such as love, device or weather.
+  - type: textarea
+    id: use
+    attributes:
+      label: What it is for
+      description: Where you would use it, plus a sketch or reference image if you have one.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the icon list on otttter.com and on lucide.dev, and it is not there.
+          required: true
