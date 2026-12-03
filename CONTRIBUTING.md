@@ -21,7 +21,7 @@ cargo test
 
 1. Pick the folder under `src/` that fits, such as `src/love/`.
 2. Add a file named after the icon, such as `src/love/heart_spark.rs`, that returns an `Icon` drawn on a 24×24 grid.
-   See "Your own icons" in the [README](README.md#your-own-icons) for the layer types.
+   See the [documentation](https://otttter.com/package/otttter-icon) for the layer types.
 3. Add `mod` and `pub use` lines for it in that folder's `mod.rs`.
 4. Add it to `ICONS` in `src/lib.rs` and to `CATALOG` in `src/catalog.rs`, keeping both sorted by name.
 5. Check it with `.flat()`, at 16px and at 48px, on light and dark backgrounds.

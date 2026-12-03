@@ -77,7 +77,7 @@ fn objects_get_depth_and_flat_keeps_the_outline() {
         let flat = icon.flat().to_string();
         assert!(!flat.contains("Gradient") && !flat.contains("fill-opacity=\"0.16\""), "{flat}");
     }
-    assert!(ICONS.len() > 2000);
+    assert!(ICONS.len() > 2200);
 }
 
 #[test]
@@ -153,7 +153,53 @@ fn brand_marks_keep_their_own_colors() {
     for color in ["#EA4335", "#FBBC04", "#34A853", "#4285F4"] {
         assert!(svg.contains(color), "{color}");
     }
-    assert!(svg.contains("viewBox=\"0 0 466 512\""));
+    assert!(svg.contains("viewBox=\"0 0 24 24\""));
+}
+
+#[test]
+fn brand_logos_come_with_their_colors() {
+    for name in ["facebook", "instagram", "x_logo", "youtube", "tiktok", "whatsapp", "discord", "pinterest", "threads", "telegram"] {
+        assert!(named(name).is_some(), "{name} is missing");
+        assert!(brand_color(name).is_some_and(|color| color.starts_with('#') && color.len() == 7), "{name} has no color");
+    }
+    assert_eq!(named("twitter"), Some(x_logo()));
+    assert_eq!(named("devdotto"), Some(dev_to()));
+    assert_eq!(brand_color("GitHub"), Some("#181717"));
+    assert_eq!(brand_color("twitter"), brand_color("x_logo"));
+    assert_eq!(brand_color("heart"), None);
+    let svg = youtube().color(brand_color("youtube").unwrap()).to_string();
+    assert!(svg.contains("fill=\"#ff0000\""), "{svg}");
+    for (name, color) in BRAND_COLORS {
+        assert!(named(name).is_some(), "{name} has a color but no icon");
+        assert!(color.starts_with('#'), "{name}: {color}");
+    }
+    for (name, folder, tags) in CATALOG.iter().filter(|(_, folder, _)| *folder == "brand") {
+        assert!(named(name).unwrap().to_string().contains("viewBox=\"0 0 24 24\""), "{name} is not on the 24 grid");
+        assert!(tags.contains("brand logo"), "{name} in {folder}: {tags}");
+    }
+}
+
+#[test]
+fn every_name_finds_its_own_icon() {
+    for (name, make) in ICONS {
+        assert_eq!(named(name), Some(make()), "{name} finds another icon");
+    }
+    assert_eq!(named("letters"), Some(letters()));
+    assert_eq!(named("letter_s"), Some(letter_s()));
+}
+
+#[test]
+fn the_otter_family_is_complete() {
+    let otters: Vec<&str> = CATALOG.iter().filter(|(_, folder, _)| *folder == "otter").map(|(name, _, _)| *name).collect();
+    assert!(otters.len() >= 30, "{otters:?}");
+    for name in otters {
+        let svg = named(name).unwrap().to_string();
+        assert!(svg.contains("viewBox=\"0 0 24 24\""), "{name}: {svg}");
+    }
+    let logo = otttter().color("#000").flat().to_string();
+    assert!(logo.contains("#F7861E") && logo.contains("#8A4B2A"), "{logo}");
+    assert_eq!(named("otter-face"), Some(otter_face()));
+    assert_eq!(brand_color("otttter"), Some("#F7861E"));
 }
 
 #[test]
