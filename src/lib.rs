@@ -2,6 +2,7 @@ mod brands;
 mod catalog;
 mod color;
 mod icon;
+mod unknown;
 
 pub mod accessibility;
 pub mod action;
@@ -70,6 +71,7 @@ pub use household::*;
 pub use brands::BRAND_COLORS;
 pub use catalog::CATALOG;
 pub use icon::{Icon, Layer};
+pub use unknown::UnknownIcon;
 pub use layout::*;
 pub use letter::*;
 pub use love::*;
@@ -2905,6 +2907,10 @@ pub fn named(name: &str) -> Option<Icon> {
         .iter()
         .find(|(known, _)| simple(known) == wanted)
         .map(|(_, make)| make())
+}
+
+pub fn try_named(name: &str) -> Result<Icon, UnknownIcon> {
+    named(name).ok_or_else(|| UnknownIcon::new(name))
 }
 
 pub fn brand_color(name: &str) -> Option<&'static str> {

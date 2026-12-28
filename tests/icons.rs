@@ -39,6 +39,48 @@ fn finds_an_icon_by_any_spelling_of_its_name() {
 }
 
 #[test]
+fn an_unknown_name_says_what_was_probably_meant() {
+    assert_eq!(try_named("heart"), Ok(heart()));
+    let typo = try_named("hart").expect_err("not an icon");
+    assert_eq!(typo.name(), "hart");
+    assert!(typo.suggestions().contains(&"heart") && typo.suggestions().len() <= 3, "{typo}");
+    assert!(typo.to_string().starts_with("there is no icon named \"hart\". Did you mean \""), "{typo}");
+    let meaning = try_named("vitals").expect_err("not an icon");
+    assert!(meaning.suggestions().contains(&"activity"), "{meaning}");
+    let hopeless = try_named("qqqqqqqqqqqqqq").expect_err("not an icon");
+    assert!(hopeless.suggestions().is_empty() && hopeless.to_string().contains("https://otttter.com/package/otttter-icon"), "{hopeless}");
+    assert!(try_named("").is_err_and(|error| error.suggestions().is_empty()));
+    assert!(try_named(&"é".repeat(100_000)).is_err_and(|error| error.name().chars().count() == 40));
+}
+
+#[test]
+fn motion_only_runs_for_people_who_allow_it() {
+    assert!(loader().spin().to_string().contains(" class=\"motion-safe:animate-spin\""));
+    assert!(heart().pulse().class("size-6").to_string().contains(" class=\"size-6 motion-safe:animate-pulse\""));
+    assert!(!heart().to_string().contains("animate"));
+    for (name, make) in ICONS {
+        let svg = make().to_string();
+        assert!(!svg.contains("<animate") && !svg.contains("<style"), "{name} moves on its own");
+    }
+}
+
+#[test]
+fn an_icon_is_hidden_unless_its_title_says_something() {
+    let quiet = heart().title(" ").to_string();
+    assert!(quiet.contains("aria-hidden=\"true\"") && !quiet.contains("role=\"img\"") && !quiet.contains("<title>"), "{quiet}");
+    let loud = heart().title("Liked").to_string();
+    assert!(loud.contains("role=\"img\" aria-label=\"Liked\"") && loud.contains("<title>Liked</title>") && !loud.contains("aria-hidden"), "{loud}");
+}
+
+#[test]
+fn a_flat_icon_needs_no_gradient() {
+    for (name, make) in ICONS {
+        let svg = make().flat().fill("#ff0000").to_string();
+        assert!(!svg.contains("Gradient") && !svg.contains("url("), "{name}: {svg}");
+    }
+}
+
+#[test]
 fn finds_an_icon_by_its_old_lucide_name() {
     assert_eq!(named("home"), Some(house()));
     assert_eq!(named("alert-triangle"), named("triangle_exclamation_point"));

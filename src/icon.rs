@@ -37,7 +37,20 @@ pub struct Icon {
     padding: Option<f64>,
     flat: bool,
     class: Option<String>,
+    motion: Option<&'static str>,
     title: Option<String>,
+}
+
+struct Fingerprint(u64);
+
+impl fmt::Write for Fingerprint {
+    fn write_str(&mut self, text: &str) -> fmt::Result {
+        for byte in text.bytes() {
+            self.0 ^= u64::from(byte);
+            self.0 = self.0.wrapping_mul(0x0100_0000_01b3);
+        }
+        Ok(())
+    }
 }
 
 impl Icon {
@@ -63,6 +76,7 @@ impl Icon {
             padding: None,
             flat: false,
             class: None,
+            motion: None,
             title: None,
         }
     }
@@ -137,13 +151,22 @@ impl Icon {
         self
     }
 
+    pub fn spin(mut self) -> Icon {
+        self.motion = Some("motion-safe:animate-spin");
+        self
+    }
+
+    pub fn pulse(mut self) -> Icon {
+        self.motion = Some("motion-safe:animate-pulse");
+        self
+    }
+
     fn id(&self) -> String {
-        let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
-        for byte in format!("{self:?}").bytes() {
-            hash ^= u64::from(byte);
-            hash = hash.wrapping_mul(0x0100_0000_01b3);
+        let mut print = Fingerprint(0xcbf2_9ce4_8422_2325);
+        match fmt::write(&mut print, format_args!("{self:?}")) {
+            Ok(()) => format!("oi{:016x}", print.0),
+            Err(_) => String::from("oi"),
         }
-        format!("oi{hash:016x}")
     }
 
     fn render(&self) -> String {
@@ -156,7 +179,8 @@ impl Icon {
         let scale = if small { 0.7 } else { 1.0 };
         let accent = Color::parse(self.accent.as_deref().unwrap_or(if light { "#E3141C" } else { "#FFFFFF" }));
         let tint = self.highlight.clone().unwrap_or_else(|| if light { main.mix(0.0, 0.35) } else { "#ffffff".to_string() });
-        let id = self.id();
+        let id = if self.flat { String::new() } else { self.id() };
+        let title = self.title.as_ref().filter(|title| !title.trim().is_empty());
         let width = self.stroke_width;
         let mut made: Vec<String> = Vec::new();
         let mut gradients = String::new();
@@ -216,7 +240,7 @@ impl Icon {
         let pad = self.padding.unwrap_or(if backdrop.is_some() { 0.25 } else { 0.0 }) * self.width.max(self.height);
         let (left, top, wide, tall) = (-pad, -pad, self.width + pad * 2.0, self.height + pad * 2.0);
         let mut inner = String::new();
-        if let Some(title) = &self.title {
+        if let Some(title) = title {
             inner.push_str(&format!("<title>{}</title>", escape(title)));
         }
         if !gradients.is_empty() {
@@ -235,12 +259,13 @@ impl Icon {
             ("overflow", "visible".to_string()),
             ("focusable", "false".to_string()),
         ];
-        match &self.title {
+        match title {
             Some(title) => attrs.extend([("role", "img".to_string()), ("aria-label", title.clone())]),
             None => attrs.push(("aria-hidden", "true".to_string())),
         }
-        if let Some(class) = &self.class {
-            attrs.push(("class", class.clone()));
+        let classes: Vec<&str> = self.class.as_deref().into_iter().chain(self.motion).collect();
+        if !classes.is_empty() {
+            attrs.push(("class", classes.join(" ")));
         }
         element("svg", &attrs, &inner)
     }

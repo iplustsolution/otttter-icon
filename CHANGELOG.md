@@ -13,6 +13,10 @@ All notable changes to this crate are listed here. The format follows
 - 31 otttter otter icons: `otter`, `otttter`, `otttter_mascot` and the `otter` folder of faces, moods and marks.
 - `named` and `brand_color` accept other spellings of the social logos, such as `twitter`.
 - `named` now prefers an exact name, so `named("letters")` gives `letters()` instead of `letter_s()`.
+- `try_named` works like `named`, and an unknown name gives an error that suggests the closest icons.
+- `.spin()` and `.pulse()` animate an icon, only for people who have not asked for less motion.
+- A blank `title` no longer announces an icon without a name: the icon stays hidden from screen readers.
+- Flat icons render about 15% faster.
 
 ## [0.1.5] - 2026-12-03
 

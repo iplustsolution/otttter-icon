@@ -53,7 +53,24 @@ Every icon starts as a 24px 3D icon in the current text color. Change only what 
 heart().size(48).color("#E3141C")
 user().flat()
 shield().background("#ffe1e2").radius(0.5)
+loader().spin()
+trash().title("Delete")
 ```
+
+Icons are hidden from screen readers. Add a `title` when the icon says something the text around it does not.
+`.spin()` and `.pulse()` use Tailwind classes and stand still for people who ask for less motion.
+
+When the name comes from data, `try_named` explains a wrong one:
+
+```rust
+match otttter_icon::try_named("hart") {
+    Ok(icon) => markup(icon),
+    Err(error) => p![error.to_string()],
+}
+```
+
+An app only contains the icons it calls. `named`, `try_named` and `ICONS` can reach every icon, so they add all of
+them, about 2 MB.
 
 Every option, every icon and a live search are in the
 [documentation](https://otttter.com/package/otttter-icon).
